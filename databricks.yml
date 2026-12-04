@@ -19,10 +19,6 @@ variables:
     lookup:
       warehouse: "Serverless Starter Warehouse"
 
-# Deploy into the home folder of the deploying identity (user or CI service principal).
-workspace:
-  root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
-
 include:
   - resources/*.yml
   - resources/*/*.yml
@@ -62,6 +58,10 @@ targets:
     mode: production
     presets:
       trigger_pause_status: PAUSED
+    # Deploy into the home folder of the deploying identity (user or CI service principal),
+    # the Databricks default; set per production target, else validate recommends setting it.
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: lake_test
       schema: default
@@ -80,6 +80,10 @@ targets:
     mode: production
     presets:
       trigger_pause_status: UNPAUSED
+    # Deploy into the home folder of the deploying identity (user or CI service principal),
+    # the Databricks default; set per production target, else validate recommends setting it.
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: lake_prod
       schema: default
