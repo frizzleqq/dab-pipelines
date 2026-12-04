@@ -93,7 +93,6 @@ targets:
           service_principal: "sp_etl_prod"
     run_as:
       service_principal_name: ${var.service_principal_id}
-    # the run_as service principal only needs to run the deployed resources/files
-    permissions:
-      - level: CAN_RUN
-        service_principal_name: ${var.service_principal_id}
+    # No CAN_RUN grant for the run_as service principal here: CI deploys prod as sp_etl_prod
+    # itself, so it already is owner (CAN_MANAGE via current_user). A second entry for the
+    # same principal replaces the owner and fails with "must have exactly one owner".
