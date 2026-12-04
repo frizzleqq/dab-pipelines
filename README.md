@@ -29,6 +29,13 @@ This Databricks Asset Bundle expects pre-existing Catalogs, Groups and Service P
 * **Groups**: `group_etl` and `group_reader`
   * These are only used to showcase applying grants using Asset Bundle resources
 
+## Deployment Location
+
+All targets deploy into the home folder of the deploying identity (the Databricks default),
+i.e. `/Workspace/Users/<user or service principal>/.bundle/<bundle>/<target>`.
+For `test` and `prod`, the `run_as` service principal gets `CAN_RUN` on the deployed resources
+and folder via the target `permissions` in [`databricks.yml`](databricks.yml).
+
 ## Unity Catalog Resources
 
 Schemas and volumes are managed by the bundle — see [`resources/schemas.yml`](resources/schemas.yml) and [`resources/volumes.yml`](resources/volumes.yml) for definitions and grants. In `dev`, names are prefixed with `dev_<username>_` for per-user isolation; names are fixed in `test` and `prod`, which are isolated from each other by catalog (`lake_test` vs `lake_prod`).
