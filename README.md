@@ -33,8 +33,9 @@ This Databricks Asset Bundle expects pre-existing Catalogs, Groups and Service P
 
 All targets deploy into the home folder of the deploying identity (the Databricks default),
 i.e. `/Workspace/Users/<user or service principal>/.bundle/<bundle>/<target>`.
-For `test` and `prod`, the `run_as` service principal gets `CAN_RUN` on the deployed resources
-and folder via the target `permissions` in [`databricks.yml`](databricks.yml).
+Permissions from [`databricks.yml`](databricks.yml) apply to the deployed resources and folder:
+the deploying identity gets `CAN_MANAGE`, `group_etl` `CAN_RUN` (`CAN_MANAGE_RUN` on jobs)
+and `group_reader` `CAN_VIEW`.
 
 ## Unity Catalog Resources
 

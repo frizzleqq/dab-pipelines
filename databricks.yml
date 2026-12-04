@@ -36,8 +36,9 @@ artifacts:
 permissions:
   - level: CAN_MANAGE
     user_name: ${workspace.current_user.userName}
-  - level: CAN_MANAGE
-    group_name: group_etl 
+  # CAN_RUN maps to CAN_MANAGE_RUN on jobs and CAN_RUN on pipelines and the deployed folder
+  - level: CAN_RUN
+    group_name: group_etl
   - level: CAN_VIEW
     group_name: group_reader
 
@@ -71,10 +72,6 @@ targets:
           service_principal: "sp_etl_dev"
     run_as:
       service_principal_name: ${var.service_principal_id}
-    # the run_as service principal only needs to run the deployed resources/files
-    permissions:
-      - level: CAN_RUN
-        service_principal_name: ${var.service_principal_id}
 
   prod:
     mode: production
@@ -93,7 +90,3 @@ targets:
           service_principal: "sp_etl_prod"
     run_as:
       service_principal_name: ${var.service_principal_id}
-    # the run_as service principal only needs to run the deployed resources/files
-    permissions:
-      - level: CAN_RUN
-        service_principal_name: ${var.service_principal_id}
