@@ -4,6 +4,8 @@ resources:
   pipelines:
     pipeline_machine_data:
       name: pipeline_machine_data
+      # test and prod share the workspace and are isolated by catalog, not by name
+      allow_duplicate_names: true
       catalog: ${var.catalog}
       schema: ${var.schema}
       serverless: true
