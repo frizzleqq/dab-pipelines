@@ -19,6 +19,10 @@ variables:
     lookup:
       warehouse: "Serverless Starter Warehouse"
 
+# Deploy into the home folder of the deploying identity (user or CI service principal).
+workspace:
+  root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
 include:
   - resources/*.yml
   - resources/*/*.yml
@@ -31,7 +35,8 @@ artifacts:
     type: whl
     build: uv build --wheel
 
-# default permissions, can also be set per target
+# Default permissions, merged with per-target permissions.
+# Besides the bundle resources, these are also applied to the deployed workspace folder (root_path).
 permissions:
   - level: CAN_MANAGE
     user_name: ${workspace.current_user.userName}
@@ -57,8 +62,6 @@ targets:
     mode: production
     presets:
       trigger_pause_status: PAUSED
-    workspace:
-      root_path: /Workspace/bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: lake_test
       schema: default
@@ -68,13 +71,15 @@ targets:
           service_principal: "sp_etl_dev"
     run_as:
       service_principal_name: ${var.service_principal_id}
+    # the run_as service principal only needs to run the deployed resources/files
+    permissions:
+      - level: CAN_RUN
+        service_principal_name: ${var.service_principal_id}
 
   prod:
     mode: production
     presets:
       trigger_pause_status: UNPAUSED
-    workspace:
-      root_path: /Workspace/bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: lake_prod
       schema: default
@@ -84,3 +89,7 @@ targets:
           service_principal: "sp_etl_prod"
     run_as:
       service_principal_name: ${var.service_principal_id}
+    # the run_as service principal only needs to run the deployed resources/files
+    permissions:
+      - level: CAN_RUN
+        service_principal_name: ${var.service_principal_id}
